@@ -19,13 +19,14 @@
 
   <!-- The landing page -->
   <main id="home-screen">
-    <h1>Practice<br>Cards</h1>
+    <h1>Practice <br>Cards</h1>
     <button id="home-play-button" type="button" class="primary">Play</button>
     <button id="home-edit-button" type="button">Edit cards</button>
   </main>
 
   <!-- Screen 1: the list of categories -->
   <main id="categories-screen" hidden>
+    <button type="button" class="plain home-button">‹ Home</button>
     <header>
       <h1>Practice Cards</h1>
       <button id="play-button" type="button" class="primary">Play</button>
@@ -43,7 +44,10 @@
 
   <!-- Screen 2: the cards inside one category -->
   <main id="cards-screen" hidden>
-    <button id="back-button" type="button" class="plain">‹ Categories</button>
+    <header>
+      <button id="back-button" type="button" class="plain">‹ Categories</button>
+      <button type="button" class="home-button">Home</button>
+    </header>
 
     <label for="category-name">Category name</label>
     <input id="category-name" type="text" autocomplete="off" enterkeyhint="done">
@@ -62,8 +66,12 @@
 
   <!-- Screen 3: Play mode -->
   <main id="play-screen" hidden>
+    <!-- app.js puts a section of the photo in here for each card. -->
+    <div id="play-photos"></div>
+
     <header>
-      <button id="edit-button" type="button" class="plain">‹ Edit</button>
+      <button type="button" class="home-button">‹ Home</button>
+      <button id="edit-button" type="button">Edit</button>
       <button id="previous-button" type="button">Previous</button>
     </header>
 

@@ -9,10 +9,12 @@ It runs on an iPhone, installs to the Home Screen and works offline.
 ## Landing page
 
 - The app opens on a full-screen photo with its name and two buttons: **Play** and **Edit cards**.
+- Every Edit and Play screen has a **Home** button that returns here. A card typed but not yet added is added first.
 
 ## Design: Open sky
 
-- The background photo fills the screen: the whole scene on the landing page, and only its deep blue sky behind Edit and Play mode.
+- The background photo fills the screen: the whole scene on the landing page, and only its deep blue sky behind Edit mode.
+- In Play mode, each new card has a different random section of the photo behind it, filling the screen. A blue tint, stronger over pale areas, keeps the text readable. **Previous** brings back the same section.
 - Type is Futura, which comes with the iPhone, in white. Buttons use white and the dark blue of the sea.
 - The card has one fine white line as its border.
 - The design is the same in light and dark mode.

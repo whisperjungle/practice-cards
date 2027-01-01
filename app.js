@@ -131,6 +131,17 @@ function showScreen(id) {
 find("home-play-button").addEventListener("click", startPlaying);
 find("home-edit-button").addEventListener("click", showCategoriesScreen);
 
+function goHome() {
+  if (openCategory !== null) addCard(); // Don't lose a card that was typed but not added.
+  openCategory = null;
+  letScreenSleep();
+  showScreen("home-screen");
+}
+
+for (const button of document.querySelectorAll(".home-button")) {
+  button.addEventListener("click", goHome);
+}
+
 // ---------- Screen 1: categories ----------
 
 function showCategoriesScreen() {
@@ -274,7 +285,7 @@ const LARGEST_TEXT = 76; // Card text sizes, in pixels.
 const SMALLEST_TEXT = 22;
 
 // The cards shown since Play mode was opened. The last one is on screen now.
-// Each entry remembers the card and the category it came from.
+// Each entry remembers the card, its category and the section of photo behind it.
 let shown = [];
 
 function startPlaying() {
@@ -317,7 +328,11 @@ function randomCard(cards) {
 
 function nextCard() {
   const category = nextCategory();
-  shown.push({ category: category, card: randomCard(category.cards) });
+  shown.push({
+    category: category,
+    card: randomCard(category.cards),
+    section: randomSection(shown.at(-1)?.section),
+  });
   drawPlayCard();
 }
 
@@ -335,6 +350,7 @@ function drawPlayCard() {
   find("previous-button").disabled = shown.length < 2;
   find("play-area").scrollTop = 0;
   fitPlayText();
+  showSection(shown.at(-1).section);
 
   // The text fades in and the card grows slightly, so a tap is noticeable
   // even if the same card, or another blank one, comes up.
@@ -366,8 +382,67 @@ find("add-cards-button").addEventListener("click", showCategoriesScreen);
 
 // Turning the phone changes the space available, so fit the text again.
 window.addEventListener("resize", () => {
-  if (!find("play-screen").hidden && shown.length > 0) fitPlayText();
+  if (find("play-screen").hidden || shown.length === 0) return;
+  fitPlayText();
+  showSection(shown.at(-1).section);
 });
+
+// ---------- The photo behind each card ----------
+
+// The usable part of the photo, leaving out the black film edges.
+// 0 is the left or top of the picture and 1 is the right or bottom.
+const PHOTO = { left: 0.03, right: 0.955, top: 0.045, bottom: 0.955 };
+
+// Picks a random part of the photo. All three numbers are between 0 and 1.
+function randomSection(previous) {
+  let section;
+  let tries = 0;
+  do {
+    section = { zoom: Math.random(), across: Math.random(), down: Math.random() };
+    tries += 1;
+    // Pick again if it is too close to the last one, so the change is noticeable.
+  } while (previous && tries < 20 && distanceBetween(section, previous) < 0.3);
+  return section;
+}
+
+function distanceBetween(a, b) {
+  return Math.hypot(a.across - b.across, a.down - b.down);
+}
+
+// Works out how to draw a section so that it fills a screen of this size.
+function measureSection(section, width, height) {
+  // The longer side of the screen shows between 30% and 50% of the photo.
+  const share = 0.3 + section.zoom * 0.2;
+  const size = Math.max(width, height) / share; // The whole photo's size, in pixels.
+
+  const spareAcross = (PHOTO.right - PHOTO.left) * size - width;
+  const spareDown = (PHOTO.bottom - PHOTO.top) * size - height;
+  const x = PHOTO.left * size + section.across * spareAcross;
+  const y = PHOTO.top * size + section.down * spareDown;
+
+  // The photo gets paler further down, so lower sections get a stronger blue
+  // tint. This keeps the white text readable on pale sky and rock.
+  const tint = Math.min(0.6, (y + height) / size);
+  return { size, x, y, tint };
+}
+
+// Fades a section in over the last one, then removes the old one.
+function showSection(section) {
+  const holder = find("play-photos");
+  const { size, x, y, tint } = measureSection(section, holder.clientWidth, holder.clientHeight);
+
+  const layer = document.createElement("div");
+  const blue = `rgb(0 45 117 / ${tint})`;
+  layer.style.backgroundImage = `linear-gradient(${blue}, ${blue}), var(--photo)`;
+  layer.style.backgroundSize = `auto, ${size}px`;
+  layer.style.backgroundPosition = `0 0, ${-x}px ${-y}px`;
+  holder.append(layer);
+
+  const fade = layer.animate({ opacity: [0, 1] }, { duration: 400, easing: "ease-out" });
+  fade.onfinish = () => {
+    while (layer.previousElementSibling) layer.previousElementSibling.remove();
+  };
+}
 
 // ---------- Keeping the screen awake ----------
 

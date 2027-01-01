@@ -62,7 +62,7 @@ header {
 }
 
 #categories-screen header {
-  margin: 0.5rem 0 1.5rem;
+  margin: 0.25rem 0 1.5rem;
 }
 
 h2 {
@@ -255,8 +255,18 @@ li {
            calc(1rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
 }
 
-#play-screen .plain {
-  margin-left: 0;
+#previous-button {
+  margin-left: auto; /* Pushes it to the right-hand side. */
+}
+
+/* The section of photo behind the card. app.js chooses the size and position. */
+#play-photos,
+#play-photos div {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background-repeat: no-repeat;
 }
 
 /* Takes all the space below the top buttons. Very long cards scroll inside it. */
