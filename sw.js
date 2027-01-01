@@ -4,7 +4,10 @@
 // It keeps a copy of the app's files, so the app opens without the internet.
 // Your cards are not in here. app.js saves those separately.
 
-const CACHE_NAME = "practice-cards-files";
+// The version is on the end. Raise it (v2, v3...) whenever the app changes, so
+// phones save a complete fresh set of files and delete the old one.
+const CACHE_PREFIX = "practice-cards-files";
+const CACHE_NAME = CACHE_PREFIX + "-v2";
 
 // Everything the app needs to run. Add any new file to this list.
 const FILES = [
@@ -14,6 +17,7 @@ const FILES = [
   "starter-cards.js",
   "app.js",
   "manifest.webmanifest",
+  "images/background.jpg",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -32,6 +36,18 @@ async function saveAllFiles() {
   const cache = await caches.open(CACHE_NAME);
   // "reload" means: get a fresh copy, not one the browser kept earlier.
   await cache.addAll(FILES.map((file) => new Request(file, { cache: "reload" })));
+}
+
+// Runs when this version takes over: delete the files saved by older versions.
+// It only touches this app's own caches, and never your saved cards.
+self.addEventListener("activate", (event) => {
+  event.waitUntil(deleteOldFiles());
+});
+
+async function deleteOldFiles() {
+  const names = await caches.keys();
+  const old = names.filter((name) => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME);
+  await Promise.all(old.map((name) => caches.delete(name)));
 }
 
 // Runs each time the page asks for a file.

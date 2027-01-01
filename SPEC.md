@@ -61,6 +61,7 @@ Example: with categories A, B and C, a session might go A39, B21, C12, A03, B21,
 | `app.js` | The behaviour: editing, saving and choosing cards |
 | `manifest.webmanifest` | The app's name, icon and full-screen setting |
 | `sw.js` | The service worker: a helper script that keeps a copy of the app for offline use |
+| `images/background.jpg` | The background photo: a 3000px copy with all metadata removed. The original is never added to Git |
 | `icons/` | Home Screen icons |
 
 Plain HTML, CSS and JavaScript, with no frameworks or build step. It will be hosted on GitHub Pages.

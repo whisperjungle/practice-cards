@@ -1,3 +1,17 @@
 # Files that stay on this Mac and are not published.
 .DS_Store
 practice card pre-load.md
+
+# Original photos can contain private details such as location, so every
+# photo is ignored, in any folder, except the cleaned copies listed here.
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[hH][eE][iI][cC]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[pP][nN][gG]
+!/images/background.jpg
+!/icons/*.png
+
+# Temporary design previews.
+/preview/
