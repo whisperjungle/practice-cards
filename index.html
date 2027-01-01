@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Practice Cards</title>
+  <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png"> <!-- The iPhone Home Screen icon -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shown only if something goes wrong with saving or loading. -->
+  <p id="message" role="alert" hidden></p>
+
+  <!-- Screen 1: the list of categories -->
+  <main id="categories-screen">
+    <header>
+      <h1>Practice Cards</h1>
+      <button id="play-button" type="button" class="primary">Play</button>
+    </header>
+
+    <form id="add-category-form" class="add-row">
+      <input id="new-category-name" type="text" placeholder="New category, e.g. Scales"
+             aria-label="New category name" autocomplete="off" enterkeyhint="done">
+      <button type="submit" class="primary">Add</button>
+    </form>
+
+    <p id="no-categories" class="hint">No categories yet. Add your first one above.</p>
+    <ul id="category-list"></ul>
+  </main>
+
+  <!-- Screen 2: the cards inside one category -->
+  <main id="cards-screen" hidden>
+    <button id="back-button" type="button" class="plain">‹ Categories</button>
+
+    <label for="category-name">Category name</label>
+    <input id="category-name" type="text" autocomplete="off" enterkeyhint="done">
+
+    <form id="add-card-form">
+      <label for="new-card-text">New card</label>
+      <textarea id="new-card-text" rows="2" placeholder="e.g. G major, two octaves, slurred"></textarea>
+      <button type="submit" class="primary">Add card</button>
+    </form>
+
+    <h2 id="card-count"></h2>
+    <ul id="card-list"></ul>
+
+    <button id="delete-category" type="button" class="danger">Delete category</button>
+  </main>
+
+  <!-- Screen 3: Play mode -->
+  <main id="play-screen" hidden>
+    <header>
+      <button id="edit-button" type="button" class="plain">‹ Edit</button>
+      <button id="previous-button" type="button">Previous</button>
+    </header>
+
+    <!-- The whole card is a button, so you can tap anywhere on it. -->
+    <div id="play-area">
+      <button id="play-card" type="button">
+        <span id="play-text" aria-live="polite"></span>
+      </button>
+    </div>
+
+    <div id="no-cards" hidden>
+      <p class="hint">There are no cards to play yet.</p>
+      <button id="add-cards-button" type="button" class="primary">Add some cards</button>
+    </div>
+  </main>
+
+  <script src="starter-cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

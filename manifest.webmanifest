@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Practice Cards",
+  "short_name": "Practice",
+  "description": "Flashcards for instrumental practice",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f2",
+  "theme_color": "#f4f5f2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
