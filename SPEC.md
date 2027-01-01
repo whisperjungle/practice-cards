@@ -6,6 +6,17 @@ A flashcard app for instrumental practice. You write short prompts, such as "G m
 
 It runs on an iPhone, installs to the Home Screen and works offline.
 
+## Landing page
+
+- The app opens on a full-screen photo with its name and two buttons: **Play** and **Edit cards**.
+
+## Design: Open sky
+
+- The background photo fills the screen: the whole scene on the landing page, and only its deep blue sky behind Edit and Play mode.
+- Type is Futura, which comes with the iPhone, in white. Buttons use white and the dark blue of the sea.
+- The card has one fine white line as its border.
+- The design is the same in light and dark mode.
+
 ## Edit mode
 
 - Add, rename, delete and reorder categories. Play mode follows their order here.

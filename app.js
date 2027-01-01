@@ -126,6 +126,11 @@ function showScreen(id) {
   window.scrollTo(0, 0);
 }
 
+// ---------- Landing page ----------
+
+find("home-play-button").addEventListener("click", startPlaying);
+find("home-edit-button").addEventListener("click", showCategoriesScreen);
+
 // ---------- Screen 1: categories ----------
 
 function showCategoriesScreen() {
@@ -209,7 +214,6 @@ function drawCards() {
     saveWhileTyping(box, () => card.text, (text) => { card.text = text; });
 
     const deleteButton = makeButton("✕", `Delete card: ${describeCard(card)}`, () => deleteCard(card));
-    deleteButton.className = "danger";
 
     row.append(box, deleteButton);
     list.append(row);
@@ -266,7 +270,7 @@ find("delete-category").addEventListener("click", () => {
 
 // ---------- Screen 3: Play mode ----------
 
-const LARGEST_TEXT = 64; // Card text sizes, in pixels.
+const LARGEST_TEXT = 76; // Card text sizes, in pixels.
 const SMALLEST_TEXT = 22;
 
 // The cards shown since Play mode was opened. The last one is on screen now.
@@ -412,4 +416,4 @@ if ("serviceWorker" in navigator) {
 // ---------- Start the app ----------
 
 if (isFirstOpening) save(); // Keep the starter cards on this device.
-showCategoriesScreen();
+showScreen("home-screen");
